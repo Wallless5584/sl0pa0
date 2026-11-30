@@ -321,29 +321,9 @@ PrefabInstance:
       propertyPath: GameLevels.Array.data[9]
       value: 
       objectReference: {fileID: 11400000, guid: 5f0b5dda25272444fb34602eed259b08, type: 2}
-    - target: {fileID: 3453888379302033408, guid: 71d0cef69224c154fac7a1b14a7fb08b, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -10
-      objectReference: {fileID: 0}
     - target: {fileID: 3453888379302033414, guid: 71d0cef69224c154fac7a1b14a7fb08b, type: 3}
       propertyPath: m_TargetTexture
       value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 3453888379302033414, guid: 71d0cef69224c154fac7a1b14a7fb08b, type: 3}
-      propertyPath: m_BackGroundColor.a
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3453888379302033414, guid: 71d0cef69224c154fac7a1b14a7fb08b, type: 3}
-      propertyPath: m_BackGroundColor.b
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3453888379302033414, guid: 71d0cef69224c154fac7a1b14a7fb08b, type: 3}
-      propertyPath: m_BackGroundColor.g
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3453888379302033414, guid: 71d0cef69224c154fac7a1b14a7fb08b, type: 3}
-      propertyPath: m_BackGroundColor.r
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3930986824160093924, guid: 71d0cef69224c154fac7a1b14a7fb08b, type: 3}
       propertyPath: m_IsActive
@@ -353,9 +333,7 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 3453888379302033413, guid: 71d0cef69224c154fac7a1b14a7fb08b, type: 3}
-    - {fileID: 5680948333866381874, guid: 71d0cef69224c154fac7a1b14a7fb08b, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 3453888379302033408, guid: 71d0cef69224c154fac7a1b14a7fb08b, type: 3}
@@ -722,6 +700,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 27cdaed069de3e945b2432683f458215, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  zoomMin: 5
+  zoomMax: 10
+  zoomT: 0.1
+  slimeSpeedZoomStart: 10
+  slimeSpeedZoomFinish: 20
+  cam: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

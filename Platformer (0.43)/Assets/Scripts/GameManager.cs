@@ -129,10 +129,6 @@ public class GameManager : MonoBehaviour
 
     public void RespawnOnSpawnpoint() //The moment old slime dies
     {
-        if (PlayerInstance)
-        {
-            SlimeDied(PlayerInstance);
-        }
         cameraTarget.StopExtrapolation();
         SpawnedRooms[activeSpawn].spawn.Spawn();
         //Respawn();
