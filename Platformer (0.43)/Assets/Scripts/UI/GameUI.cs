@@ -6,6 +6,7 @@ public class GameUI : MonoBehaviour
 {
     public void RespawnPressed()
     {
+        GameManager.instance.PlayerInstance.Die();
         GameManager.instance.RespawnOnSpawnpoint();
     }
 

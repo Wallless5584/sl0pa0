@@ -1,4 +1,5 @@
 using System;
+using System.Security.Cryptography;
 using UnityEngine;
 
 #region Enums
@@ -553,7 +554,7 @@ public class SlimeController : MonoBehaviour
                 switch (reaction)
                 {
                     case Reaction.Death:
-                        Die();
+                        DieByElement(element);
                         break;
                     case Reaction.Push:
                         GetPushed(collision);
@@ -696,11 +697,18 @@ public class SlimeController : MonoBehaviour
         ChangeSaltinessDisplay(false);
     }
 
-    void Die()
+    public void Die()
+    {
+        SlimeMarkManager.instance.AddMark(transform.position, Element.None);
+    }
+
+    void DieByElement(Element element)
     {
         //Play death effect
         slimeCollider.enabled = false;
         enabled = false;
+        rb.bodyType = RigidbodyType2D.Static;
+        SlimeMarkManager.instance.AddMark(transform.position, element);
         GameManager.instance.SlimeKilled(this);
         Debug.Log("Slime destroyed!");
     }

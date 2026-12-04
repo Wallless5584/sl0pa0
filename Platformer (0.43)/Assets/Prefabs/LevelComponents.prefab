@@ -107,22 +107,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   markPrefab: {fileID: 3802963575861571236, guid: fc4d6522a334275418894dc875d57851, type: 3}
-  markSprites:
+  markDefaultSprites:
   - {fileID: 2084409020, guid: 70f9119b3d7363b429344167cdc7ceec, type: 3}
-  - {fileID: 1202424762, guid: 70f9119b3d7363b429344167cdc7ceec, type: 3}
-  - {fileID: 1081095444, guid: 70f9119b3d7363b429344167cdc7ceec, type: 3}
   - {fileID: 1644597518, guid: 70f9119b3d7363b429344167cdc7ceec, type: 3}
   - {fileID: -870629302, guid: 70f9119b3d7363b429344167cdc7ceec, type: 3}
-  - {fileID: -1081909189, guid: 70f9119b3d7363b429344167cdc7ceec, type: 3}
   - {fileID: -285372432, guid: 70f9119b3d7363b429344167cdc7ceec, type: 3}
-  - {fileID: 1586176065, guid: 70f9119b3d7363b429344167cdc7ceec, type: 3}
-  - {fileID: -1889248962, guid: 70f9119b3d7363b429344167cdc7ceec, type: 3}
   - {fileID: -2104404127, guid: 70f9119b3d7363b429344167cdc7ceec, type: 3}
+  - {fileID: 235470422, guid: 70f9119b3d7363b429344167cdc7ceec, type: 3}
+  markFireSprites:
   - {fileID: -2031592863, guid: 70f9119b3d7363b429344167cdc7ceec, type: 3}
   - {fileID: 343726665, guid: 70f9119b3d7363b429344167cdc7ceec, type: 3}
   - {fileID: 372190117, guid: 70f9119b3d7363b429344167cdc7ceec, type: 3}
   - {fileID: 271197991, guid: 70f9119b3d7363b429344167cdc7ceec, type: 3}
-  - {fileID: 235470422, guid: 70f9119b3d7363b429344167cdc7ceec, type: 3}
+  markElectricitySprites:
+  - {fileID: 1202424762, guid: 70f9119b3d7363b429344167cdc7ceec, type: 3}
+  - {fileID: 1081095444, guid: 70f9119b3d7363b429344167cdc7ceec, type: 3}
+  - {fileID: -1081909189, guid: 70f9119b3d7363b429344167cdc7ceec, type: 3}
+  - {fileID: 1586176065, guid: 70f9119b3d7363b429344167cdc7ceec, type: 3}
+  - {fileID: -1889248962, guid: 70f9119b3d7363b429344167cdc7ceec, type: 3}
+  markFrostSprites: []
+  markInstances: []
+  maxTotalMarks: 0
 --- !u!1 &1566674053091426577
 GameObject:
   m_ObjectHideFlags: 0

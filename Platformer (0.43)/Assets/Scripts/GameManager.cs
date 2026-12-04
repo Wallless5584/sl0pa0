@@ -131,6 +131,10 @@ public class GameManager : MonoBehaviour
     {
         cameraTarget.StopExtrapolation();
         SpawnedRooms[activeSpawn].spawn.Spawn();
+        if (PlayerInstance)
+        {
+            SlimeDied(PlayerInstance);
+        }
         //Respawn();
     }
 
@@ -190,7 +194,6 @@ public class GameManager : MonoBehaviour
 
     public void SlimeDied(SlimeController deadSlime)
     {
-        SlimeMarkManager.instance.AddMark(deadSlime.transform.position);
         deadSlime.FreezePosition(10f);
     }
 
@@ -336,6 +339,11 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public Transform GetCurrentRoom()
+    {
+        return SpawnedRooms[activeRoom].transform;
+    }
+
     public void LoadLevel(LevelSettings levelToLoad = null)
     {
         if (levelToLoad == null)
@@ -381,6 +389,8 @@ public class GameManager : MonoBehaviour
 
         if(PlayerInstance)
             Destroy(PlayerInstance.gameObject);
+
+        SlimeMarkManager.instance.Reset();
 
         foreach (RoomController room in SpawnedRooms)
         {
