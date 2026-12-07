@@ -5367,7 +5367,7 @@ MonoBehaviour:
     _wallJumpPower: 500
     _frictionBounce: 0.02
     _bounceEnergyMultiplier: 0.999
-    _bounceReflectControlMultiplier: 0.2
+    _bounceReflectControlMultiplier: 0.8
     CurrentSpace: 0
     SpaceStates:
     - {fileID: 11400000, guid: 0b82c4fc167a527498543d798713185a, type: 2}
@@ -5446,7 +5446,7 @@ MonoBehaviour:
     _accelerationAir: 0.3
     _frictionGround: 0.35
     _frictionCeiling: 0.25
-    _jumpPower: 400
+    _jumpPower: 450
     _frictionWall: 0.2
     _frictionWallUp: 1
     _minWallYMove: 0
@@ -5470,13 +5470,13 @@ MonoBehaviour:
     Electricity: 0200000006000000
     Frost: 00000000
   wet:
-    _maxSpeed: 10
+    _maxSpeed: 12
     _maxSpeedAir: 10
-    _acceleration: 0.2
+    _acceleration: 0.175
     _accelerationAir: 0.15
     _frictionGround: 0.075
     _frictionCeiling: 0.05
-    _jumpPower: 400
+    _jumpPower: 420
     _frictionWall: 0.001
     _frictionWallUp: 0.04
     _minWallYMove: 0.5
@@ -5487,7 +5487,7 @@ MonoBehaviour:
     _wallJumpPower: 600
     _frictionBounce: 0.1
     _bounceEnergyMultiplier: 0.9
-    _bounceReflectControlMultiplier: 0.2
+    _bounceReflectControlMultiplier: 0.4
     CurrentSpace: 0
     SpaceStates:
     - {fileID: 11400000, guid: 0b82c4fc167a527498543d798713185a, type: 2}

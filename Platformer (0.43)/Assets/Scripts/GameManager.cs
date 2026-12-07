@@ -115,6 +115,7 @@ public class GameManager : MonoBehaviour
                 Time.timeScale = 1f;
                 CurrentState = new_state;
                 break;
+
             case GameState.Pause:
                 ParallaxBG.gameObject.SetActive(false);
                 UIManager.instance.SwitchState(UIManager.UIState.GamePause);
@@ -284,6 +285,7 @@ public class GameManager : MonoBehaviour
         activeSpawn = 0;
         PrepareRoom(activeRoom);
         RespawnOnSpawnpoint();
+        SlimeMarkManager.instance.ClearAll();
     }
 
 
@@ -386,8 +388,9 @@ public class GameManager : MonoBehaviour
     public void ClearLevel()
     {
         Debug.Log("Clearing Level!");
+        SlimeMarkManager.instance.ClearAll();
 
-        if(PlayerInstance)
+        if (PlayerInstance)
             Destroy(PlayerInstance.gameObject);
 
         SlimeMarkManager.instance.Reset();

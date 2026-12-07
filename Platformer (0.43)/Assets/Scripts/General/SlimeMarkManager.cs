@@ -21,6 +21,10 @@ public class SlimeMarkManager : GameWorldPart
         markInstances = new SpriteRenderer[maxTotalMarks];
     }
 
+    void Start()
+    {
+    }
+
     void Update()
     {
         
@@ -47,14 +51,13 @@ public class SlimeMarkManager : GameWorldPart
         }
         newMark.flipX = Random.Range(0, 2) == 1;
         
-        //markInstances[currentMarkIndex] = newMark;
-        //currentMarkIndex++;
-
-        //--> I think Aleksander changed something, and now Marks don't spawn at all :\ 
+        markInstances[currentMarkIndex] = newMark;
+        currentMarkIndex++;
     }
 
     public void ClearAll()
     {
+        currentMarkIndex = 0;
         foreach (SpriteRenderer mark in markInstances)
         {
             Destroy(mark);

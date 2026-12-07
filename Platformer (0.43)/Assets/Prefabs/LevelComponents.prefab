@@ -127,7 +127,7 @@ MonoBehaviour:
   - {fileID: -1889248962, guid: 70f9119b3d7363b429344167cdc7ceec, type: 3}
   markFrostSprites: []
   markInstances: []
-  maxTotalMarks: 0
+  maxTotalMarks: 500
 --- !u!1 &1566674053091426577
 GameObject:
   m_ObjectHideFlags: 0

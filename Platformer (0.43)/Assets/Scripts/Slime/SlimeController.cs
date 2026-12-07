@@ -185,7 +185,7 @@ public class SlimeController : MonoBehaviour
 
     Direction CurrentDirection = Direction.None;
 
-    float CurrentScale;
+    float currentScale;
     const float c_GroundColOffset = 0.5f;
     const float c_GroundColThickness = 0.05f;
     const float c_GroundColThicknessBounce = 0.4f;
@@ -199,11 +199,10 @@ public class SlimeController : MonoBehaviour
     const float c_UnderwaterSlideColThickness = 0.1f;
     const float c_UnderwaterSlideColWidth = 0.1f;
     const float c_SplashColWidth = 0.1f;
-    //const float c_WaterColScaleFactor = 2f;
 
     const float c_HeatColOffset = 1.5f;
     const float c_HeatColThickness = 1f;
-    const float c_HeatColWidth = 1f;
+    const float c_HeatColWidth = 1.5f;
     
 
     public SlimeMoveState[] MoveStates =
@@ -261,7 +260,7 @@ public class SlimeController : MonoBehaviour
     void Update()
     {
         CurrentMoveState.UpdateState(this);
-        srCore.transform.localPosition = new Vector2(Input.GetAxis("Horizontal"), Input.GetAxis("Vertical")) * 0.1f * (CurrentScale * CurrentScale * CurrentScale);
+        srCore.transform.localPosition = new Vector2(Input.GetAxis("Horizontal"), Input.GetAxis("Vertical")) * 0.1f * (currentScale * currentScale * currentScale);
     }
 
     void FixedUpdate()
@@ -280,7 +279,7 @@ public class SlimeController : MonoBehaviour
         CheckHeatParticles();
         CheckWaterParticles();
 
-        IdentifyElement(Physics2D.OverlapBox(transform.position, transform.localScale, angle: 0, ReactElements));
+        IdentifyElement(Physics2D.OverlapBox(transform.position, transform.localScale * currentScale, angle: 0, ReactElements));
         //IdentifySpace();
         if (CheckEnteredNewSpace())
         {
@@ -416,7 +415,7 @@ public class SlimeController : MonoBehaviour
     {
         slimeCollider.size = new Vector2(size, size);
         slimeScalableComponents.localScale = new Vector2(size, size);
-        CurrentScale = size;
+        currentScale = size;
     }
     public void FreezePosition(float freezeTime)
     {
@@ -661,15 +660,15 @@ public class SlimeController : MonoBehaviour
         //Physics2D.queriesHitTriggers = true;
 
         Collider2D TopWater = Physics2D.OverlapBox(
-            point: new Vector2(transform.position.x, transform.position.y + c_GroundColOffset * CurrentScale),
-            size: new Vector2(c_UnderwaterSlideColWidth, c_UnderwaterSlideColThickness) * CurrentScale,
+            point: new Vector2(transform.position.x, transform.position.y + c_GroundColOffset * currentScale),
+            size: new Vector2(c_UnderwaterSlideColWidth, c_UnderwaterSlideColThickness) * currentScale,
             angle: 0, layerMask: Water);
 
         if (TopWater)
         {
             Collider2D TopNoWater = Physics2D.OverlapBox(
-            point: new Vector2(transform.position.x, transform.position.y + (c_GroundColOffset + c_UnderwaterSlideColThickness) * CurrentScale),
-            size: new Vector2(c_UnderwaterSlideColWidth, c_UnderwaterSlideColThickness) * CurrentScale,
+            point: new Vector2(transform.position.x, transform.position.y + (c_GroundColOffset + c_UnderwaterSlideColThickness) * currentScale),
+            size: new Vector2(c_UnderwaterSlideColWidth, c_UnderwaterSlideColThickness) * currentScale,
             angle: 0, layerMask: Water);
 
             //Physics2D.queriesHitTriggers = false;
@@ -700,20 +699,22 @@ public class SlimeController : MonoBehaviour
     public void Die()
     {
         SlimeMarkManager.instance.AddMark(transform.position, Element.None);
+        srBody.enabled = false;
     }
 
     void DieByElement(Element element)
     {
         //Play death effect
+        SlimeMarkManager.instance.AddMark(transform.position, element);
+
+        srBody.enabled = false;
         slimeCollider.enabled = false;
         enabled = false;
         rb.bodyType = RigidbodyType2D.Static;
-        SlimeMarkManager.instance.AddMark(transform.position, element);
+        
         GameManager.instance.SlimeKilled(this);
         Debug.Log("Slime destroyed!");
     }
-    #endregion
-
     public void DestroySlime()
     {
         Destroy(gameObject);
@@ -722,6 +723,9 @@ public class SlimeController : MonoBehaviour
         //    Destroy(child);
         //}
     }
+    #endregion
+
+
 
     #region Slime Display
     public void ChangeDirectionDisplay(Direction direction)
@@ -1096,18 +1100,17 @@ public class SlimeController : MonoBehaviour
 
     SideData CheckSides(float colOffset, float colWidth, float colThickness, LayerMask layer)
     {
-        float slime_pos_x = gameObject.transform.position.x;
-        float slime_pos_y = gameObject.transform.position.y;
+        Vector2 slime_pos = gameObject.transform.position;
         Sides current_sides = Sides.None;
 
-        //Water Bottom
-        Collider2D Bot = Physics2D.OverlapBox(new Vector2(slime_pos_x, slime_pos_y - colOffset * CurrentScale), new Vector2(colWidth, colThickness) * CurrentScale, angle: 0, layer);
-        //Water Top
-        Collider2D Top = Physics2D.OverlapBox(new Vector2(slime_pos_x, slime_pos_y + colOffset * CurrentScale), new Vector2(colWidth, colThickness) * CurrentScale, angle: 0, layer);
-        //Water Left
-        Collider2D Left = Physics2D.OverlapBox(new Vector2(slime_pos_x - colOffset * CurrentScale, slime_pos_y), new Vector2(colThickness, colWidth) * CurrentScale, angle: 0, layer);
-        //Water Right
-        Collider2D Right = Physics2D.OverlapBox(new Vector2(slime_pos_x + colOffset * CurrentScale, slime_pos_y), new Vector2(colThickness, colWidth) * CurrentScale, angle: 0, layer);
+        //Bottom
+        Collider2D Bot = Physics2D.OverlapBox(new Vector2(slime_pos.x, slime_pos.y - colOffset * currentScale), new Vector2(colWidth, colThickness) * currentScale, angle: 0, layer);
+        //Top
+        Collider2D Top = Physics2D.OverlapBox(new Vector2(slime_pos.x, slime_pos.y + colOffset * currentScale), new Vector2(colWidth, colThickness) * currentScale, angle: 0, layer);
+        //Left
+        Collider2D Left = Physics2D.OverlapBox(new Vector2(slime_pos.x - colOffset * currentScale, slime_pos.y), new Vector2(colThickness, colWidth) * currentScale, angle: 0, layer);
+        //Right
+        Collider2D Right = Physics2D.OverlapBox(new Vector2(slime_pos.x + colOffset * currentScale, slime_pos.y), new Vector2(colThickness, colWidth) * currentScale, angle: 0, layer);
 
         //Debug.Log($"Slime pos: ({slime_pos_x}, {slime_pos_y})");
 

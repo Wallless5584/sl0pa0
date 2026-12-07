@@ -13,5 +13,6 @@ public class GameUI : MonoBehaviour
     public void ResetPressed()
     {
         GameManager.instance.ResetLevel();
+        SlimeMarkManager.instance.ClearAll();
     }
 }

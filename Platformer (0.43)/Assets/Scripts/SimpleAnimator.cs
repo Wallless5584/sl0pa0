@@ -1,6 +1,7 @@
 using UnityEngine;
 
 [SelectionBase]
+[ExecuteInEditMode]
 public class SimpleAnimator : MonoBehaviour
 {
     [SerializeField] float frameTime;
