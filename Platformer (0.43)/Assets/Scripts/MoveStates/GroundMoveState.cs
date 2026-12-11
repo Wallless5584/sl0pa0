@@ -19,6 +19,7 @@ public class GroundMoveState : SlimeMoveState
         }
         if (Input.GetKey(KeyCode.Space))
         {
+            SlimeSoundManager.Instance.PlaySound(SoundType.JumpPrepare);
             slime.EnterMoveState(MoveState.Jump);
             return;
         }

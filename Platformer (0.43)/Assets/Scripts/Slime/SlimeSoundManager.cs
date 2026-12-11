@@ -8,7 +8,9 @@ public enum SoundType
     Bounce,
     BounceRedirect,
     Jump,
+    JumpPrepare,
     Slide,
+    Death,
 }
 
 public class SlimeSoundManager : MonoBehaviour
@@ -19,7 +21,10 @@ public class SlimeSoundManager : MonoBehaviour
     [SerializeField] AudioClip bounce;
     [SerializeField] AudioClip bounceRedirect;
     [SerializeField] AudioClip jump;
+    [SerializeField] AudioClip jumpShort;
+    [SerializeField] AudioClip jumpPrepare;
     [SerializeField] AudioClip slide;
+    [SerializeField] AudioClip death;
 
     private void Awake()
     {
@@ -33,21 +38,28 @@ public class SlimeSoundManager : MonoBehaviour
 
     public void PlaySound(SoundType sound)
     {
+        soundSource.volume = 1f;
+        soundSource.pitch = 1f;
         switch (sound)
         {
             case SoundType.None:
                 soundSource.Stop();
                 break;
             case SoundType.Bounce:
-                soundSource.Stop();
+                //soundSource.Stop();
                 soundSource.PlayOneShot(bounce);
                 break;
             case SoundType.BounceRedirect:
-                soundSource.Stop();
+                //soundSource.Stop();
                 soundSource.PlayOneShot(bounceRedirect);
                 break;
+            case SoundType.JumpPrepare:
+                //soundSource.Stop();
+                soundSource.PlayOneShot(jumpPrepare);
+                break;
             case SoundType.Jump:
-                soundSource.Stop();
+                //soundSource.Stop();
+                soundSource.pitch = 1f;
                 soundSource.PlayOneShot(jump);
                 break;
             case SoundType.Slide:
@@ -55,6 +67,21 @@ public class SlimeSoundManager : MonoBehaviour
                 soundSource.Play();
                 soundSource.loop = true;
                 break;
+            case SoundType.Death:
+                soundSource.clip = death;
+                soundSource.volume = 0.8f;
+                soundSource.Play();
+                break;
         }
+    }
+
+    public void ChangePitch(float new_pitch)
+    {
+        soundSource.pitch = new_pitch;
+    }
+
+    public void ScalePitch(float extra_pitch)
+    {
+        soundSource.pitch += extra_pitch * Time.deltaTime;
     }
 }

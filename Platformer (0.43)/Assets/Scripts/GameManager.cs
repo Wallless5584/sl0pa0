@@ -195,6 +195,7 @@ public class GameManager : MonoBehaviour
 
     public void SlimeDied(SlimeController deadSlime)
     {
+        SlimeSoundManager.Instance.PlaySound(SoundType.Death);
         deadSlime.FreezePosition(10f);
     }
 

@@ -11,6 +11,8 @@ public class JumpGroundMoveState : SlimeMoveState
     protected const float c_lowGravity = 2f; //Affects all jumps (most effect on Max jumps)
     protected const float c_highGravity = 5f; //Affects Below-max jumps
 
+    protected float scalePitchValue;
+
     //Alternative values:
     //0.35
     //0.15
@@ -27,12 +29,15 @@ public class JumpGroundMoveState : SlimeMoveState
 
         //JumpExt = true;
         exitTimer = 0f;
+        scalePitchValue = 3f;
 
         slime.rb.gravityScale = 0f;
         slime.rb.AddForce(-Vector2.up * slime.rb.velocity + Vector2.up * slime.CurrentSlimeState.JumpPower);
 
         slime.ChangeDirectionDisplay(Direction.GroundJump);
-        SlimeSoundManager.Instance.PlaySound(SoundType.Jump);
+        
+
+
         if (slime.WaterSides.FlagCount > 1)
         {
             slime.WaterBubblesBurst.Play();
@@ -50,7 +55,9 @@ public class JumpGroundMoveState : SlimeMoveState
         //}
         if (Input.GetKeyUp(KeyCode.Space))
         {
+            SlimeSoundManager.Instance.PlaySound(SoundType.Jump);
             slime.rb.gravityScale = c_highGravity * slime.CurrentSlimeState.SpaceGravityMod;
+            //SlimeSoundManager.Instance.ChangePitch(1.1f);
         }
 
         exitTimer += Time.deltaTime;
@@ -60,12 +67,17 @@ public class JumpGroundMoveState : SlimeMoveState
         {
             slime.rb.gravityScale = c_lowGravity * slime.CurrentSlimeState.SpaceGravityMod;
         }
+        else
+        {
+            //SlimeSoundManager.Instance.ScalePitch(scalePitchValue);
+        }
 
         if (exitTimer >= c_exitStateTime)
         {
             //Player reached maximum jump height/time
             if (Input.GetKey(KeyCode.Space))
             {
+                SlimeSoundManager.Instance.PlaySound(SoundType.Jump);
                 slime.EnterMoveState(MoveState.JumpAir);
                 return;
             }
@@ -80,7 +92,7 @@ public class JumpGroundMoveState : SlimeMoveState
                 return;
             }
         }
-        else if(exitTimer >= c_minExitStateTime)
+        else if (exitTimer >= c_minExitStateTime)
         {
             if (Input.GetKey(KeyCode.LeftShift))
             {
@@ -158,7 +170,6 @@ public class JumpGroundMoveState : SlimeMoveState
                     slime.EnterMoveState(MoveState.Ceiling);
                     return;
                 }
-                break;
             //case Sides.Left://jumps off right
             //    if (Input.GetKey(KeyCode.Space))
             //    {

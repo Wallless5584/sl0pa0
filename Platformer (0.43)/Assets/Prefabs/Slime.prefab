@@ -5711,7 +5711,10 @@ MonoBehaviour:
   bounce: {fileID: 8300000, guid: 5a6620ebb52ccd64bb6de8a0006ecd51, type: 3}
   bounceRedirect: {fileID: 8300000, guid: e8a07ecec69f2a5499d5754d323731bf, type: 3}
   jump: {fileID: 8300000, guid: 1da95bf7604ca944f8e3edb7c994ee83, type: 3}
+  jumpShort: {fileID: 8300000, guid: 3fb26b4ee9e884c4aa4888e11886fe74, type: 3}
+  jumpPrepare: {fileID: 8300000, guid: d4b9f5004b5edfd4d91fee61555e7984, type: 3}
   slide: {fileID: 0}
+  death: {fileID: 8300000, guid: 5ee20cf9cbd5c854b825a3d5ee5ba5bd, type: 3}
 --- !u!212 &9181793117438619052
 SpriteRenderer:
   m_ObjectHideFlags: 0
